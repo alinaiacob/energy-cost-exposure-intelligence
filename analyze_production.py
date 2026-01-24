@@ -1,7 +1,8 @@
 import pandas as pd
 import numpy as np
 import streamlit as st
-from utils.utils_prep import addTimestamp, check_nan_values, all_energy_not_produced_by_country, plot_production_country
+from utils.utils_prep import addTimestamp, check_nan_values, all_energy_not_produced_by_country, \
+    plot_production_country, heatmap_prod_all_countries
 
 all_countries = ["romania", "france", "germany", "spain"]
 dict_not_produced = {}
@@ -30,9 +31,11 @@ for country in all_countries:
     df["production_nuclear"] = df[nuclear_cols].sum(axis=1, skipna=True)
     df["production_other"] = df[other_cols].sum(axis=1, skipna=True)
 
-    plot_production_country(df, country)
+    #plot_production_country(df, country)
     dfs.append(df)
 
+all_dfs = pd.concat(dfs, ignore_index=True)
+heatmap_prod_all_countries(all_dfs)
 
 
 

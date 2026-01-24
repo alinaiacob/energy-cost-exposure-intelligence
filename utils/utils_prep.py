@@ -2,13 +2,13 @@ import os
 
 import pandas as pd
 import matplotlib.pyplot as plt
-
+import seaborn as sns
 
 romania_df = pd.read_csv("./datasets/generation/romania.csv", na_values=["n/e", ""], low_memory=False)
 france_df = pd.read_csv("./datasets/generation/france.csv", na_values=["n/e", ""], low_memory=False)
 germany_df = pd.read_csv("./datasets/generation/germany.csv", na_values=["n/e", ""], low_memory=False)
 spain_df = pd.read_csv("./datasets/generation/spain.csv", na_values=["n/e", ""], low_memory=False)
-
+prod_cols = ["production_fuel","production_renewable", "production_nuclear", "production_other"]
 dfs = {
     "romania":romania_df,
     "france":france_df,
@@ -53,7 +53,7 @@ def all_energy_not_produced_by_country(country, threshold=0.8):
 
 def plot_production_country(df, country, out_dir="plots"):
     os.makedirs(out_dir, exist_ok=True)
-    prod_cols = ["production_fuel","production_renewable", "production_nuclear", "production_other"]
+
 
     monthly = (
         df
@@ -76,3 +76,35 @@ def plot_production_country(df, country, out_dir="plots"):
     plt.tight_layout()
     plt.savefig(f"{out_dir}/production_{country}.png", dpi=150)
     plt.close()
+
+def heatmap_prod_all_countries(all_dfs):
+    all_dfs["production_total"] = all_dfs[prod_cols].sum(axis=1)
+    monthly = (
+        all_dfs
+        .set_index("timestamp")
+        .groupby("country")
+        .resample("ME")["production_total"]
+        .sum()
+        .reset_index()
+    )
+    heatmap_df = monthly.pivot(
+        index="country",
+        columns="timestamp",
+        values="production_total"
+    )
+    heatmap_df.columns = heatmap_df.columns.strftime("%Y-%m")
+
+    plt.figure(figsize=(16, 6))
+    sns.heatmap(
+        heatmap_df,
+        cmap="YlOrRd",
+        linewidths=0.5,
+        linecolor="gray"
+    )
+    plt.title("Heatmap lunar - productie lunara pe tari")
+    plt.xlabel("Luna")
+    plt.ylabel("Tara")
+    plt.tight_layout()
+    plt.savefig("plots/heatmap_monthly_total.png", dpi=150)
+    plt.close()
+
