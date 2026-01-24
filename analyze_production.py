@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 import streamlit as st
-from utils.utils_prep import addTimestamp, check_nan_values, all_energy_not_produced_by_country
+from utils.utils_prep import addTimestamp, check_nan_values, all_energy_not_produced_by_country, plot_production_country
 
 all_countries = ["romania", "france", "germany", "spain"]
 dict_not_produced = {}
@@ -20,13 +20,17 @@ other_cols = ["Other (MW)", "Other renewable (MW)", "Waste (MW)"]
 
 for country in all_countries:
     df = addTimestamp(country)
-    nan_values = check_nan_values(country)
-    not_energy = all_energy_not_produced_by_country(country)
-    dict_not_produced[country] = not_energy
+    df["country"] = country
+    #nan_values = check_nan_values(country)
+    #not_energy = all_energy_not_produced_by_country(country)
+    #dict_not_produced[country] = not_energy
+
     df["production_fuel"] = df[fuel_cols].sum(axis=1, skipna=True)
     df["production_renewable"] = df[renewable_cols].sum(axis=1, skipna=True)
     df["production_nuclear"] = df[nuclear_cols].sum(axis=1, skipna=True)
     df["production_other"] = df[other_cols].sum(axis=1, skipna=True)
+
+    plot_production_country(df, country)
     dfs.append(df)
 
 

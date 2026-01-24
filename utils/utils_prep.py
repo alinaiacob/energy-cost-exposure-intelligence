@@ -1,3 +1,5 @@
+import os
+
 import pandas as pd
 import matplotlib.pyplot as plt
 
@@ -49,14 +51,28 @@ def all_energy_not_produced_by_country(country, threshold=0.8):
     return nan_cols
 
 
-def plot_production_country(country):
-    all_cat = ["production_fuel", "production_renewable", "production_nuclear","production_other"]
-    df = dfs[country]
+def plot_production_country(df, country, out_dir="plots"):
+    os.makedirs(out_dir, exist_ok=True)
+    prod_cols = ["production_fuel","production_renewable", "production_nuclear", "production_other"]
+
+    monthly = (
+        df
+        .set_index("timestamp")
+        .groupby("country")
+        .resample("ME")
+        [prod_cols]
+        .sum()
+        .reset_index()
+    )
     plt.figure(figsize=(15, 6))
-    for cat in all_cat:
-        plt.plot(df["timestamp"], df[cat], label=cat)
+    for col in prod_cols:
+        plt.plot(monthly["timestamp"], monthly[col], label=col)
+
     plt.xlabel("Timestamp (UTC)")
     plt.ylabel("Production (MW)")
     plt.title(f"Evolutia productie pe surse pentru {country}")
     plt.legend()
-    plt.show()
+    plt.grid(alpha=0.3)
+    plt.tight_layout()
+    plt.savefig(f"{out_dir}/production_{country}.png", dpi=150)
+    plt.close()

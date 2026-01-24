@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ae2e2b2c-9218-4703-87e6-05240ce7b7e7" name="Changes" comment="eda for energy production">
+    <list default="true" id="ae2e2b2c-9218-4703-87e6-05240ce7b7e7" name="Changes" comment="eda for energy production, charts">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/analyze_production.py" beforeDir="false" afterPath="$PROJECT_DIR$/analyze_production.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/datasets/consumption/AGGREGATED_GENERATION_PER_TYPE_CONSUMPTION_202501010000-202601010000 (1).xlsx" beforeDir="false" />
@@ -114,14 +114,23 @@
       <option name="project" value="LOCAL" />
       <updated>1769277155417</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="eda for energy production, charts">
+      <option name="closed" value="true" />
+      <created>1769281349567</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1769281349567</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="import datasets" />
     <MESSAGE value="analyze consumption and production data" />
     <MESSAGE value="eda for energy production" />
-    <option name="LAST_COMMIT_MESSAGE" value="eda for energy production" />
+    <MESSAGE value="eda for energy production, charts" />
+    <option name="LAST_COMMIT_MESSAGE" value="eda for energy production, charts" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -133,7 +142,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/analyze_production.py</url>
-          <line>34</line>
+          <line>38</line>
           <option name="timeStamp" value="4" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
