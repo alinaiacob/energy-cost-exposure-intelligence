@@ -1,29 +1,37 @@
 import pandas as pd
 import numpy as np
 import streamlit as st
-from utils.utils_prep import addTimestamp, check_nan_values
+from utils.utils_prep import addTimestamp, check_nan_values, all_energy_not_produced_by_country
 
-romania_df = addTimestamp("romania")
-france_df = addTimestamp("france")
-germany_df = addTimestamp("germany")
-spain_df = addTimestamp("spain")
+all_countries = ["romania", "france", "germany", "spain"]
+dict_not_produced = {}
+dfs = []
 
-all_vars = romania_df.columns.tolist()
-print(all_vars)
+#types of fuels
 
-nan_values_rom = check_nan_values("romania")
-print("nan values for romania \n",nan_values_rom)
+fuel_cols = ["Fossil Brown coal/Lignite (MW)", "Fossil Coal-derived gas (MW)",
+             "Fossil Gas (MW)", "Fossil Hard coal (MW)", "Fossil Oil (MW)"]
+renewable_cols = ["Solar (MW)", "Wind Onshore (MW)", "Wind Offshore (MW)",
+                  "Hydro Water Reservoir (MW)", "Hydro Run-of-river and pondage (MW)",
+                  "Biomass (MW)", "Geothermal (MW)"]
+nuclear_cols = ["Nuclear (MW)"]
+other_cols = ["Other (MW)", "Other renewable (MW)", "Waste (MW)"]
 
-nan_values_france = check_nan_values("france")
-print("nan values for france\n",nan_values_france)
 
-nan_values_germany = check_nan_values("germany")
-print("nan values for germany\n",nan_values_germany)
+for country in all_countries:
+    df = addTimestamp(country)
+    nan_values = check_nan_values(country)
+    not_energy = all_energy_not_produced_by_country(country)
+    dict_not_produced[country] = not_energy
+    df["production_fuel"] = df[fuel_cols].sum(axis=1, skipna=True)
+    df["production_renewable"] = df[renewable_cols].sum(axis=1, skipna=True)
+    df["production_nuclear"] = df[nuclear_cols].sum(axis=1, skipna=True)
+    df["production_other"] = df[other_cols].sum(axis=1, skipna=True)
+    dfs.append(df)
 
-nan_values_spain = check_nan_values("spain")
-print("nan values for spain\n", nan_values_spain)
 
-max_nan_values = len(romania_df)
+
+
 
 
 
