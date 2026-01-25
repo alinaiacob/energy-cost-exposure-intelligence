@@ -5,6 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ae2e2b2c-9218-4703-87e6-05240ce7b7e7" name="Changes" comment="eda for energy production, charts">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/analyze_production.py" beforeDir="false" afterPath="$PROJECT_DIR$/analyze_production.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/datasets/consumption/AGGREGATED_GENERATION_PER_TYPE_CONSUMPTION_202501010000-202601010000 (1).xlsx" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/datasets/consumption/AGGREGATED_GENERATION_PER_TYPE_CONSUMPTION_202501010000-202601010000 (2).xlsx" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/datasets/consumption/AGGREGATED_GENERATION_PER_TYPE_CONSUMPTION_202501010000-202601010000 (3).xlsx" beforeDir="false" />
@@ -13,6 +15,7 @@
       <change beforePath="$PROJECT_DIR$/datasets/generation/AGGREGATED_GENERATION_PER_TYPE_GENERATION_202501010000-202601010000 (2).xlsx" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/datasets/generation/AGGREGATED_GENERATION_PER_TYPE_GENERATION_202501010000-202601010000 (3).xlsx" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/datasets/generation/AGGREGATED_GENERATION_PER_TYPE_GENERATION_202501010000-202601010000.xlsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/utils/utils_prep.py" beforeDir="false" afterPath="$PROJECT_DIR$/utils/utils_prep.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -50,15 +53,15 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Python.analyze_production.executor": "Run",
-    "Python.utils_prep.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "master",
-    "last_opened_file_path": "D:/energy-cost-exposure-intelligence"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Python.analyze_production.executor&quot;: &quot;Run&quot;,
+    &quot;Python.utils_prep.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/energy-cost-exposure-intelligence&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="D:\energy-cost-exposure-intelligence\datasets\generation" />
@@ -135,7 +138,15 @@
       <option name="project" value="LOCAL" />
       <updated>1769285294110</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="eda for energy production, charts">
+      <option name="closed" value="true" />
+      <created>1769286023428</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1769286023428</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -160,8 +171,13 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/utils/utils_prep.py</url>
-          <line>45</line>
+          <line>46</line>
           <option name="timeStamp" value="5" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/utils/utils_prep.py</url>
+          <line>111</line>
+          <option name="timeStamp" value="6" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

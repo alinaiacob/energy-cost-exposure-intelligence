@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 import streamlit as st
 from utils.utils_prep import addTimestamp, check_nan_values, all_energy_not_produced_by_country, \
-    plot_production_country, heatmap_prod_all_countries
+    plot_production_country, heatmap_prod_all_countries, cluster_analysis, normalize_data
 
 all_countries = ["romania", "france", "germany", "spain"]
 dict_not_produced = {}
@@ -35,10 +35,10 @@ for country in all_countries:
     dfs.append(df)
 
 all_dfs = pd.concat(dfs, ignore_index=True)
-heatmap_prod_all_countries(all_dfs)
-
-
-
+#heatmap_prod_all_countries(all_dfs)
+#result = normalize_data(all_dfs)
+cluster_result = cluster_analysis(all_dfs)
+print(cluster_result)
 
 
 

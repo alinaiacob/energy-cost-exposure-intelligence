@@ -1,8 +1,9 @@
 import os
-
+from sklearn.cluster import KMeans
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+from sklearn.decomposition import PCA
 
 romania_df = pd.read_csv("./datasets/generation/romania.csv", na_values=["n/e", ""], low_memory=False)
 france_df = pd.read_csv("./datasets/generation/france.csv", na_values=["n/e", ""], low_memory=False)
@@ -107,4 +108,47 @@ def heatmap_prod_all_countries(all_dfs):
     plt.tight_layout()
     plt.savefig("plots/heatmap_monthly_total.png", dpi=150)
     plt.close()
+
+def normalize_data(df):
+    annual =( df
+             .groupby("country")
+             [prod_cols]
+             .sum()
+            )
+
+    #normalize date
+    annual_pct = annual.div(annual.sum(axis=1), axis=0)
+    return annual_pct
+
+def cluster_analysis(df):
+   normalized_data = normalize_data(df)
+   kmeans = KMeans(n_clusters=3, random_state=42)
+   normalized_data["cluster"] = kmeans.fit_predict(normalized_data)
+   return normalized_data
+
+def reduce_dimensionality(df):
+    annual = cluster_analysis(df)
+    pca = PCA(n_components=2)
+    coords = pca.fit_transform(annual.drop(columns=['cluster']))
+    annual["pct1"] = coords[:, 0]
+    annual["pct2"] = coords[:, 1]
+    return annual
+
+def visualize_data(df, dir_name="plots"):
+   os.makedirs(dir_name, exist_ok=True)
+   plt.figure(figsize=(10, 6))
+   reduced_dimensionality = reduce_dimensionality(df)
+   for cluster in reduced_dimensionality["cluster"].unique():
+       subset = reduced_dimensionality[reduced_dimensionality["cluster"]==cluster]
+       plt.scatter(subset["pct1"], subset["pct2"], label=f"Cluster {cluster}", s=100)
+   for country, row in reduced_dimensionality.itterrows():
+       plt.text(row["pct1"], row["pct2"], country, fontsize=10)
+   plt.title("Cluster analysis for each country by production type")
+   plt.xlabel("PC1")
+   plt.ylabel("PC2")
+   plt.legend()
+   plt.tight_layout()
+   # plt.savefig
+   plt.close()
+
 
